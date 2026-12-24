@@ -13,6 +13,7 @@ import {
   ARBITRUM_USDC_ADDRESS,
   DEFAULT_ARBITRUM_RPC,
   ERC20_TRANSFER_TOPIC,
+  FALLBACK_ARBITRUM_RPCS,
   normalizeAddress,
   padTopicAddress,
 } from "./x402.js";
@@ -52,19 +53,35 @@ export class ReplayStore {
 }
 
 export async function jsonRpc(rpcUrl, method, params = [], fetchImpl = fetch) {
-  const res = await fetchImpl(rpcUrl, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
-  });
-  if (!res.ok) {
-    throw new Error(`Arbitrum RPC HTTP ${res.status}`);
+  const candidates = Array.isArray(rpcUrl)
+    ? rpcUrl
+    : rpcUrl && rpcUrl !== DEFAULT_ARBITRUM_RPC
+      ? [rpcUrl, ...FALLBACK_ARBITRUM_RPCS]
+      : FALLBACK_ARBITRUM_RPCS;
+
+  let lastErr = null;
+  for (const endpoint of candidates) {
+    try {
+      const res = await fetchImpl(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+      });
+      if (!res.ok) {
+        lastErr = new Error(`Arbitrum RPC HTTP ${res.status} (${endpoint})`);
+        continue;
+      }
+      const data = await res.json();
+      if (data.error) {
+        lastErr = new Error(`Arbitrum RPC error ${data.error.code}: ${data.error.message}`);
+        continue;
+      }
+      return data.result;
+    } catch (e) {
+      lastErr = e;
+    }
   }
-  const data = await res.json();
-  if (data.error) {
-    throw new Error(`Arbitrum RPC error ${data.error.code}: ${data.error.message}`);
-  }
-  return data.result;
+  throw lastErr || new Error("All Arbitrum RPC endpoints failed");
 }
 
 /**

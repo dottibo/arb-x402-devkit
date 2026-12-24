@@ -8,6 +8,12 @@ export const ARBITRUM_CHAIN_ID = 42161;
 export const ARBITRUM_USDC_ADDRESS = "0xaf88d065e77c8cC2239327C5EDb3A432268e5831";
 export const ARBITRUM_USDC_DECIMALS = 6;
 export const DEFAULT_ARBITRUM_RPC = "https://arb1.arbitrum.io/rpc";
+export const FALLBACK_ARBITRUM_RPCS = [
+  "https://arbitrum-one-rpc.publicnode.com",
+  "https://1rpc.io/arb",
+  "https://arb-pokt.nodies.app",
+  "https://arb1.arbitrum.io/rpc",
+];
 export const DEFAULT_PAY_TO = "0x9e8209e952E5c3Fe6d8b4366dbE3AF5Cb647fA89";
 
 // keccak256("Transfer(address,address,uint256)")
