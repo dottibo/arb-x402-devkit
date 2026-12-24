@@ -1,0 +1,22 @@
+{
+  "name": "arb-x402-devkit",
+  "version": "0.1.0",
+  "description": "Zero-dependency Arbitrum One Native USDC (eip155:42161) x402 paywall middleware, on-chain ERC-20 receipt verifier, and ready-to-deploy paid API server.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js",
+    "demo": "node src/demo-client.js"
+  },
+  "keywords": [
+    "x402",
+    "arbitrum",
+    "usdc",
+    "eip-3009",
+    "micropayments",
+    "ai-agents",
+    "http-402"
+  ],
+  "license": "MIT"
+}

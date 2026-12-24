@@ -1,0 +1,8 @@
+name = "arb-x402-devkit"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+PAY_TO = "0x9e8209e952E5c3Fe6d8b4366dbE3AF5Cb647fA89"
+ARBITRUM_RPC_URL = "https://arb1.arbitrum.io/rpc"
