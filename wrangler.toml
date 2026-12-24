@@ -6,3 +6,7 @@ compatibility_flags = ["nodejs_compat"]
 [vars]
 PAY_TO = "0x9e8209e952E5c3Fe6d8b4366dbE3AF5Cb647fA89"
 ARBITRUM_RPC_URL = "https://arb1.arbitrum.io/rpc"
+
+[[kv_namespaces]]
+binding = "REPLAY_KV"
+id = "6313d82adf224ddb9ff2f92e00348e2e"

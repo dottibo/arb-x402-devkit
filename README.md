@@ -2,6 +2,9 @@
 
 Zero-dependency **Arbitrum One Native USDC (`eip155:42161`) x402** HTTP 402 paywall middleware, direct on-chain ERC-20 receipt verifier, and ready-to-deploy Cloudflare Workers / Node.js paid API server.
 
+**Live Production Demo:** https://arb-x402-devkit.arb-x402-devkit.workers.dev  
+**Free Live Arbitrum USDC Inspection:** https://arb-x402-devkit.arb-x402-devkit.workers.dev/free/inspect-usdc
+
 ## Why this exists
 
 Most x402 tutorials default to Base or require heavyweight SDKs and third-party facilitators. `arb-x402-devkit` gives any Node 20+ or Cloudflare Workers API **instant Arbitrum One Native USDC (`0xaf88d065e77c8cC2239327C5EDb3A432268e5831`) monetization** with:
