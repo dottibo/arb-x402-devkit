@@ -136,14 +136,77 @@ export default {
         });
       }
 
+      if (url.pathname === "/.well-known/x402" || url.pathname === "/.well-known/x402.json") {
+        return jsonResp({
+          version: 2,
+          name: "arb-x402-devkit",
+          description:
+            "Arbitrum One Native USDC (eip155:42161) x402 API — live Arbitrum address/contract/EIP-1967 proxy risk inspector ($0.05) and SSRF-safe web text extractor ($0.02).",
+          homepage: url.origin,
+          repository: "https://github.com/dottibo/arb-x402-devkit",
+          network: ARBITRUM_NETWORK,
+          asset: ARBITRUM_USDC_ADDRESS,
+          payTo,
+          resources: [
+            {
+              url: `${url.origin}/v1/arbitrum/inspect?address=0xaf88d065e77c8cC2239327C5EDb3A432268e5831`,
+              method: "GET",
+              priceUsd: "$0.05",
+              description: "Live Arbitrum One address/contract/ERC-20 & EIP-1967 proxy inspector",
+            },
+            {
+              url: `${url.origin}/v1/web/extract?url=https://example.com`,
+              method: "GET",
+              priceUsd: "$0.02",
+              description: "SSRF-safe structured web metadata & text extractor for AI agents",
+            },
+          ],
+        });
+      }
+
+      if (url.pathname === "/llms.txt") {
+        const txt = [
+          "# arb-x402-devkit",
+          "",
+          "> Zero-dependency Arbitrum One Native USDC (eip155:42161) x402 pay-per-call API and middleware.",
+          "",
+          `Base URL: ${url.origin}`,
+          `Payment Network: ${ARBITRUM_NETWORK}`,
+          `Payment Asset: ${ARBITRUM_USDC_ADDRESS} (Native USDC, 6 decimals)`,
+          `PayTo: ${payTo}`,
+          "",
+          "## Free Endpoints",
+          `- GET ${url.origin}/health — JSON catalog`,
+          `- GET ${url.origin}/free/inspect-usdc — Live Arbitrum Mainnet USDC contract inspection demo`,
+          `- GET ${url.origin}/.well-known/x402 — Machine-readable x402 discovery manifest`,
+          "",
+          "## Paid Endpoints (HTTP 402 / x402 v2)",
+          `- GET ${url.origin}/v1/arbitrum/inspect?address=0x... — $0.05 USDC (Arbitrum ETH/USDC balances, bytecode, EIP-1967 proxy, ERC-20 metadata, risk signals)`,
+          `- GET ${url.origin}/v1/web/extract?url=https://... — $0.02 USDC (SSRF-safe title, description, headings, word count, clean text excerpt)`,
+          "",
+          "## Payment Headers",
+          "- Direct On-Chain (0% fee): send Native USDC on Arbitrum One to PayTo, retry with `X-Arbitrum-Tx-Hash: 0x...`",
+          "- x402 Facilitator: send standard `PAYMENT-SIGNATURE` header",
+          "",
+          "## Source",
+          "- https://github.com/dottibo/arb-x402-devkit",
+        ].join("\n");
+        return new Response(txt, { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+      }
+
       if (url.pathname === "/" || url.pathname === "/health") {
         return jsonResp({
           service: "arb-x402-devkit",
+          status: "ok",
           runtime: "cloudflare-workers",
           version: "0.1.0",
           paymentNetwork: ARBITRUM_NETWORK,
           paymentAsset: ARBITRUM_USDC_ADDRESS,
           payTo,
+          discovery: {
+            x402: `${url.origin}/.well-known/x402`,
+            llms: `${url.origin}/llms.txt`,
+          },
           endpoints: [
             { path: "/v1/arbitrum/inspect?address=0x...", priceUsd: "$0.05" },
             { path: "/v1/web/extract?url=https://...", priceUsd: "$0.02" },
